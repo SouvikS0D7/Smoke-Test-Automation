@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<title>Powerbase Smoke Testing tool</title>
+	<style>
+		#action_tool
+		{
+			position: fixed;
+			top: 25%;
+			width: 100%;
+		}
+		#take_action
+		{
+			text-align: center;
+			background-color: transparent;
+			margin-left: auto;
+			margin-right: auto;
+			margin-top: 25%;
+			height: 10%;
+			border: none;
+		}
+		.check_btn
+		{
+			font-size: 300%;
+			width: 100%;
+			text-align: center;
+			border: none;
+			color: white;
+			opacity: 0.5;
+		}
+		#submit_btn
+		{
+			font-size: 300%;
+			width: 30%;
+			margin-left: 34%;
+			text-align: center;
+			border: none;
+			visibility: hidden;
+			color: white;
+			background-color: black;
+		}
+		.frame
+		{
+			width: 100%;
+			top: 0;
+			left: 0;
+			overflow: hidden;
+			height:620px;
+			z-index: -1;
+			opacity: 1;
+		}
+	</style>
+	
+	<script>
+		var total_pages = 9;
+		var current_page = 0;
+		var result = "Report is as below : <br>";
+		function hop()
+		{
+			current_page++;
+			if(current_page>total_pages)
+				submit();
+			else
+			{
+				console.log(current_page+" of "+total_pages);
+				let page = document.getElementById(current_page+"");
+				console.log(page.innerHTML);
+				result = result+current_page+" of "+total_pages+" : "+page.innerHTML;
+				page.scrollIntoView();
+			}
+		}
+		function pass()
+		{
+			hop();
+			console.log("Pass");
+			result = result+":\t<div style='color:green'>Pass</div><br>";
+		}
+		function fail()
+		{
+			hop();
+			result = result+" : \t<div style='color:red'>Fail</div><br>";
+		}
+		function submit()
+		{
+			document.getElementById("take_action").style.visibility= "hidden";
+			document.getElementById("submit_btn").style.visibility= "visible";
+			console.log(result);
+		}
+		function printer()
+		{
+			document.getElementById("action_tool").style.visibility = "none";
+			document.getElementById("submit_btn").style.visibility = "hidden";
+			console.log("Printing:");
+			console.log(result);
+			document.getElementById("report").innerHTML = result;
+			print();
+		}
+		function scroll_to_top()
+		{
+			document.getElementById("1").scrollIntoView();
+		}
+	</script>
+	</head>
+	<body>
+	<div id="1" class="name">TS 4701</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7b84358479-EF5B-4132-A7E3-171CBC8742A7%7d" title="TS 4701" onload="scroll_to_top()">Trip Saver 1</iframe>
+	<div id="2" class="name">TS 8275</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7bEC3BCABB-173B-403B-9BE5-886E6BD8DF1C%7d" title="TS 8275" onload="scroll_to_top()">Trip Saver 2</iframe>
+	<div id="3" class="name">SW N535S</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7bED5D20FD-8F29-43F7-BC52-795BA20CC47A%7d" title="SW N535S" onload="scroll_to_top()">Switch</iframe>
+	<div id="4" class="name">SECT 2730</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7b6552CA2C-8FDF-45FE-B2F6-25AE0F37B887%7d" title="SECT 2730" onload="scroll_to_top()">Sectionalizer</iframe>
+	<div id="5" class="name">REG R15856</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7b2FEDC7CC-73E7-45FD-97F3-A03610108565%7d" title="REG R15856" onload="scroll_to_top()">Regulator Unit</iframe>
+	<div id="6" class="name">REG R15856</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7bD85D3B9D-401D-4D82-ADD2-C8EE2E4F5814%7d" title="REG R15856" onload="scroll_to_top()">Regulator</iframe>
+	<div id="7" class="name">CAP TV1008</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7bC2A202C4-7561-4363-9F70-B0F99CC54754%7d" title="CAP TV1008" onload="scroll_to_top()">Capacitor</iframe>
+	<div id="8" class="name">LR 2112</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7b5D7A1019-73A7-4921-AA73-859EBCF0FBCE%7d" title="LR 2112" onload="scroll_to_top()">Cooper</iframe>
+	<div id="9" class="name">LR A02</div>
+	<iframe class="frame" id="DOD_page" src="https://iis10t2prd.cloud.pge.com/EDSettings/%7bF4592309-FF5C-4AE7-B40E-CF8D73FD01E6%7d" title="LR A02" onload="scroll_to_top()">Beck</iframe>
+
+	<br><br><br><br><br>Report<br><hr><br><br>
+	<div id="report" class="frame"></div>
+	<div id="action_tool">
+		<table id="take_action"><tr>
+		<td><button class="check_btn" id="DOD_check" onclick="pass()" style="background: green">Alright</button></td>
+		<td><button class="check_btn" id="DOD_check" onclick="fail()" style="background: red">Trouble</button></td>
+		</tr></table>
+		<button id="submit_btn" onclick="printer()">Print Report</button>
+	<div>
+<iframe class="check" id="checker" src = "https://iis10t2prd.cloud.pge.com/EDSettings/%7b84358479-EF5B-4132-A7E3-171CBC8742A7%7d"></iframe>
+	</body>
+</html>

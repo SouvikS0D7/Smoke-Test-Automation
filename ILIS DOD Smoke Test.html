@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<title>ILIS DOD Smoke Testing tool</title>
+	<style>
+		#action_tool
+		{
+			position: fixed;
+			top: 25%;
+			width: 100%;
+		}
+		#take_action
+		{
+			text-align: center;
+			background-color: transparent;
+			margin-left: auto;
+			margin-right: auto;
+			margin-top: 25%;
+			height: 10%;
+			border: none;
+		}
+		.check_btn
+		{
+			font-size: 300%;
+			width: 100%;
+			text-align: center;
+			border: none;
+			color: white;
+			opacity: 0.5;
+		}
+		#submit_btn
+		{
+			font-size: 300%;
+			width: 30%;
+			margin-left: 34%;
+			text-align: center;
+			border: none;
+			visibility: hidden;
+			color: white;
+			background-color: black;
+		}
+		.frame
+		{
+			width: 100%;
+			top: 0;
+			left: 0;
+			overflow: hidden;
+			height:620px;
+			z-index: -1;
+			opacity: 1;
+		}
+	</style>
+	
+	<script>
+		var total_pages = 10;
+		var current_page = 0;
+		var result = "Report is as below : <br>";
+		function hop()
+		{
+			current_page++;
+			if(current_page>total_pages)
+				submit();
+			else
+			{
+				console.log(current_page+" of "+total_pages);
+				let page = document.getElementById(current_page+"");
+				console.log(page.innerHTML);
+				result = result+current_page+" of "+total_pages+" : "+page.innerHTML;
+				page.scrollIntoView();
+			}
+		}
+		function pass()
+		{
+			hop();
+			console.log("Pass");
+			result = result+":\t<div style='color:green'>Pass</div><br>";
+		}
+		function fail()
+		{
+			hop();
+			result = result+" : \t<div style='color:red'>Fail</div><br>";
+		}
+		function submit()
+		{
+			document.getElementById("take_action").style.visibility= "hidden";
+			document.getElementById("submit_btn").style.visibility= "visible";
+			console.log(result);
+		}
+		function printer()
+		{
+			document.getElementById("action_tool").style.visibility = "none";
+			document.getElementById("submit_btn").style.visibility = "hidden";
+			console.log("Printing:");
+			console.log(result);
+			document.getElementById("report").innerHTML = result;
+			print();
+		}
+		function scroll_to_top()
+		{
+			document.getElementById("1").scrollIntoView();
+		}
+
+	</script>
+	</head>
+	<body>
+	<div id="1" class="name">DOD Primary Login</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/" title="ILIS DOD Login" onload="scroll_to_top()">DOD Primary Login</iframe>
+	<div id="2" class="name">ILIS Menu</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/ilishome.jsp" title="ILIS Menu" onload="scroll_to_top()">ILIS Menu</iframe>
+	<div id="3" class="name">OQ ILIS Menu</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/QcIlisDashboard.jsp?filter=1" title="OQ ILIS Menu" onload="scroll_to_top()">OQ ILIS Menu</iframe>
+	<div id="4" class="name">Equipment Menu</div>
+	<iframe class="frame" id="DOD_page" src="https://wwwomt.utility.pge.com/fdi/setup.asp" title="Equipment Menu" onload="scroll_to_top()">Equipment Menu</iframe>
+	<div id="5" class="name">EPSS Menu</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/epss.jsp" title="EPSS Menu" onload="scroll_to_top()">EPSS Menu</iframe>
+	<div id="6" class="name">Review Required</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/requiringReviewFrame.jsp" title="EPSS Menu" onload="scroll_to_top()">Review Required</iframe>
+	<div id="7" class="name">Event Outage</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/outagelog.jsp" title="Event Outage" onload="scroll_to_top()">Event Outage</iframe>
+	<div id="8" class="name">ERR</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/outofserviceCOE.jsp" title="ERR onload="scroll_to_top()">ERR</iframe>
+	<div id="9" class="name">Incident</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/incident.jsp" title="Incident" onload="scroll_to_top()">Incident</iframe>
+	<div id="10" class="name">Schedule Work Report</div>
+	<iframe class="frame" id="DOD_page" src="https://dod.utility.pge.com/dod/scheduleWorkReport.jsp" title="Schedule Work Report" onload="scroll_to_top()">Schedule Work Report</iframe>
+	<br><br><br><br><br><br><div style="color: blue; font-size: 300%">Report</div><hr><br>
+	<div id="report" class="frame"></div>
+	<div id="action_tool">
+		<table id="take_action"><tr>
+		<td><button class="check_btn" id="DOD_check" onclick="pass()" style="background: green">Alright</button></td>
+		<td><button class="check_btn" id="DOD_check" onclick="fail()" style="background: red">Trouble</button></td>
+		</tr></table>
+		<button id="submit_btn" onclick="printer()">Print Report</button>
+	<div>
+	<script>scroll_to_top()</script>
+	</body>
+</html>
